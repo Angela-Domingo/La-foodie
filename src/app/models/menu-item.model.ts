@@ -1,8 +1,10 @@
 export interface MenuItem {
-  id: number;
+  id: string;
   name: string;
-  category: 'Starters' | 'Main' | 'Dessert' | 'Beverages';
+  category: string;
   price: number;
   description: string;
   image: string;
+  ingredients: string[];
+  recommended: boolean;
 }

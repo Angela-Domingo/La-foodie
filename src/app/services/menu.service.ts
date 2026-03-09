@@ -2,51 +2,77 @@ import { Injectable } from '@angular/core';
 import { MenuItem } from '../models/menu-item.model';
 import { Observable, of } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class MenuService {
-  private menuData: MenuItem[] = [
-    { 
-      id: 1, 
-      name: 'Truffle Mushroom Pizza', 
-      category: 'Main', 
-      price: 650, 
-      description: 'Wild mushrooms, black truffle oil, mozzarella, and fresh thyme.', 
-      image: 'https://images.pexels.com/photos/367915/pexels-photo-367915.jpeg?auto=compress&cs=tinysrgb&w=600' 
+  private mockData: MenuItem[] = [
+    {
+      id: '1',
+      name: 'Truffle Pizza',
+      category: 'Main',
+      price: 650,
+      description: 'Rich truffle oil and wild mushrooms.',
+      image: 'https://images.pexels.com/photos/367915/pexels-photo-367915.jpeg',
+      ingredients: ['Dough', 'Truffle Oil', 'Mushrooms'],
+      recommended: true
     },
-    { 
-      id: 6, 
-      name: 'Wagyu Beef Burger', 
-      category: 'Main', 
-      price: 850, 
-      description: 'Premium Wagyu patty, aged cheddar, and caramelized onions on brioche.', 
-      image: 'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=600' 
+    {
+      id: '2',
+      name: 'Iced Americano',
+      category: 'Drinks',
+      price: 180,
+      description: 'Premium Arabica beans over ice.',
+      image: 'https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg',
+      ingredients: ['Coffee', 'Water', 'Ice'],
+      recommended: false
     },
-    { 
-      id: 7, 
-      name: 'Pasta Carbonara', 
-      category: 'Main', 
-      price: 550, 
-      description: 'Authentic Italian spaghetti with pancetta, creamy egg yolk, and pecorino romano.', 
-      // NEW IMAGE: High-quality, appropriate display for Carbonara
-      image: 'https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600' 
+    {
+      id: '3',
+      name: 'Garlic Bruschetta',
+      category: 'Starters',
+      price: 240,
+      description: 'Toasted baguette with cherry tomatoes.',
+      image: 'https://images.pexels.com/photos/4969892/pexels-photo-4969892.jpeg',
+      ingredients: ['Bread','Olive oil','Garlic'],
+      recommended: true
     },
-    { 
-      id: 8, 
-      name: 'Butter Chicken & Naan', 
-      category: 'Main', 
-      price: 590, 
-      description: 'Creamy tomato-based curry served with butter-brushed tandoori bread.', 
-      image: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=600' 
+    {
+      id: "4",
+      name: "Pasta Carbonara",
+      category: "Main",
+      price: 520,
+      description: "Classic creamy sauce with crispy bacon.",
+      image: "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg",
+      ingredients: ['Spaghetti','Cheese','Eggs','Black pepper'],
+      recommended: false
     },
-    { id: 2, name: 'Sunset Passion Mocktail', category: 'Beverages', price: 250, description: 'Tropical passion fruit blended with lime and soda.', image: 'https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?w=600' },
-    { id: 3, name: 'Crispy Calamari', category: 'Starters', price: 480, description: 'Lightly battered squid with spicy aioli dipping sauce.', image: 'https://images.pexels.com/photos/4181933/pexels-photo-4181933.jpeg?w=600' },
-    { id: 4, name: 'Iced Berry Fusion', category: 'Beverages', price: 180, description: 'Refreshing lemonade infused with fresh forest berries.', image: 'https://images.pexels.com/photos/1194030/pexels-photo-1194030.jpeg?w=600' },
-    { id: 5, name: 'Garden Bruschetta', category: 'Starters', price: 320, description: 'Toasted sourdough topped with tomatoes and balsamic glaze.', image: 'https://images.pexels.com/photos/5695918/pexels-photo-5695918.jpeg?w=600' }
+    {
+      id: '5',
+      name: 'Berry Smoothie',
+      category: 'Drinks',
+      price: 210,
+      description: 'Fresh forest berries blended with yogurt.',
+      image: 'https://images.pexels.com/photos/103566/pexels-photo-103566.jpeg',
+      ingredients: ['Mixed Berries', 'Yogurt', 'Honey'],
+      recommended: false
+    },
+    {
+      id: '6',
+      name: 'Stuffed Mushrooms',
+      category: 'Starters',
+      price: 310,
+      description: 'Mushrooms filled with herb cream cheese.',
+      image: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg',
+      ingredients: ['Mushrooms', 'Cream Cheese', 'Herbs'],
+      recommended: true
+    }
   ];
 
   getMenuItems(): Observable<MenuItem[]> {
-    return of(this.menuData);
+    return of(this.mockData);
+  }
+
+  getItemById(id: string): Observable<MenuItem> {
+    const item = this.mockData.find(m => m.id === id);
+    return of(item!);
   }
 }

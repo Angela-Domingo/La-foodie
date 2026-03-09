@@ -1,0 +1,40 @@
+{
+  "menu": [
+    {
+      "id": "1",
+      "name": "Truffle Pizza",
+      "category": "Main",
+      "price": 650,
+      "description": "Rich truffle oil and wild mushrooms.",
+      "image": "https://images.pexels.com/photos/367915/pexels-photo-367915.jpeg",
+      "recommended": true
+    },
+    {
+      "id": "2",
+      "name": "Iced Americano",
+      "category": "Drinks",
+      "price": 180,
+      "description": "Premium Arabica beans over ice.",
+      "image": "https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg",
+      "recommended": false
+    },
+    {
+      "id": "3",
+      "name": "Garlic Bruschetta",
+      "category": "Starters",
+      "price": 240,
+      "description": "Toasted baguette with cherry tomatoes.",
+      "image": "https://images.pexels.com/photos/4969892/pexels-photo-4969892.jpeg",
+      "recommended": true
+    },
+    {
+      "id": "4",
+      "name": "Pasta Carbonara",
+      "category": "Main",
+      "price": 520,
+      "description": "Classic creamy sauce with crispy bacon.",
+      "image": "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg",
+      "recommended": false
+    }
+  ]
+}
